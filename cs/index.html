@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU</title>
+  <meta name="description" content="Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU">
+  <meta property="og:description" content="Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.">
+  <meta property="og:url" content="https://vornik.cloud/cs/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://vornik.cloud/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vornik.cloud/cs/">
+  <link rel="alternate" hreflang="en" href="https://vornik.cloud/en/">
+  <link rel="alternate" hreflang="cs" href="https://vornik.cloud/cs/">
+  <link rel="alternate" hreflang="x-default" href="https://vornik.cloud/">
+  <script src="/language.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark light">
+  <link rel="stylesheet" href="/brand-tokens.css">
+  <style>
+    /* EaseIT Labs Brand Manual v1.2 palette, as vornik.io. Dark by default;
+       an OS light preference overrides it. No JavaScript needed. */
+    :root {
+      color-scheme: dark;
+      --bg: #10141A; --panel: #171C23; --line: #262C35;
+      --ink: #ECE9E1; --muted: #9AA2AC;
+      --accent: #4FA3E6; --accent-strong: #6FB4EE; --on-accent: #0B0E13;
+      --ok: #8FCB5B;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #F6F4EF; --panel: #FFFFFF; --line: #E6E1D6;
+        --ink: #101826; --muted: #5E6672;
+        --accent: #1665AD; --accent-strong: #11528D; --on-accent: #FFFFFF;
+        --ok: #467A20;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-strong); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink);
+      text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+    .brand img { width: 28px; height: 28px; }
+    nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a:hover, nav a[aria-current] { color: var(--ink); }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+    h1 { font-size: clamp(34px, 5vw, 54px); margin: 0 0 18px; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 18px; }
+    h3 { font-size: 19px; margin: 0 0 8px; }
+    .hero { padding: 88px 0 72px; }
+    .lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 32px; }
+    .cta { display: inline-block; background: var(--accent); color: var(--on-accent);
+      padding: 14px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .cta:hover { background: var(--accent-strong); color: var(--on-accent); }
+    .note { color: var(--muted); font-size: 15px; margin-top: 14px; }
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .card p { margin: 0; color: var(--muted); }
+    ol.steps { padding-left: 22px; }
+    ol.steps li { margin: 0 0 12px; }
+    dl.faq dt { font-family: var(--font-display); font-weight: 600; margin-top: 22px; }
+    dl.faq dd { margin: 6px 0 0; color: var(--muted); }
+    .closing { text-align: center; }
+    .closing .lead { margin-left: auto; margin-right: auto; }
+    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+    footer ul { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .ok { color: var(--ok); }
+  </style>
+  <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EaseIT Labs s.r.o.",
+  "url": "https://vornik.cloud",
+  "email": "sales@easeit.cz",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Sudoměřská 1550/6",
+   "postalCode": "130 00",
+   "addressLocality": "Praha 3",
+   "addressCountry": "CZ"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU",
+  "description": "Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.",
+  "provider": {
+   "@type": "Organization",
+   "name": "EaseIT Labs s.r.o."
+  },
+  "areaServed": "EU",
+  "audience": {
+   "@type": "BusinessAudience"
+  },
+  "url": "https://vornik.cloud/cs/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "cs",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Pro koho je Vornik Cloud?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pro podnikatele, od živnostníků po firmy, kteří chtějí AI asistenta pracujícího s jejich vlastní poštou, kalendáři a dokumenty a data mít v EU. Služba není určena spotřebitelům."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kde jsou naše data uložena?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Na vlastním virtuálním stroji a disku vaší instance v regionu AWS Frankfurt, šifrovaná klíčem, který patří jen vaší instanci. Zálohy zůstávají ve stejném regionu."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Jaké AI modely asistent používá?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Poskytovatele modelů, které nastavíte, na vašich vlastních účtech a za jejich podmínek. O tom, kam vaše dotazy putují, rozhodujete vy."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Splňuje GDPR?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "EaseIT Labs zpracovává vaše data jako váš zpracovatel na základě smlouvy o zpracování osobních údajů, s podklady pro DPIA a zveřejněným seznamem dalších zpracovatelů."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Vidí zaměstnanci EaseIT náš obsah?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Jmenovití zaměstnanci EaseIT mohou vaši instanci spravovat, aby ji provozovali a opravovali. Váš obsah nečtou, kromě řešení problému, který nahlásíte, nebo incidentu, a každá relace se zaznamenává."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kolik stojí demo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nic. Demo běží 30 dní. Pokud budete pokračovat, cenu a podmínky stanoví objednávka pro vaši firmu."
+    }
+   }
+  ]
+ }
+]
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/cs/"><img src="/icon.svg" alt="" width="28" height="28"> Vornik Cloud</a>
+      <nav aria-label="Sekce">
+        <a href="#what">Co umí</a>
+        <a href="#why">Soukromí</a>
+        <a href="#demo">Demo</a>
+        <a href="#faq">Otázky</a>
+        <a href="https://app.vornik.cloud/">Přihlásit se</a>
+        <a href="/en/" hreflang="en" lang="en">EN</a>
+        <a href="/cs/" hreflang="cs" lang="cs" aria-current="page">CZ</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <h1>Soukromý AI asistent pro vaši firmu, hostovaný v EU</h1>
+      <p class="lead">Vornik Cloud provozuje AI asistenta pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty. Pamatuje si, na čem záleží. Než za vás něco udělá, zeptá se.</p>
+      <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
+      <p class="note">Zdarma na 30 dní, pro firmy. Nebo napište na <a href="mailto:sales@easeit.cz">sales@easeit.cz</a></p>
+    </div>
+    <section id="what">
+      <div class="wrap">
+        <h2>Co asistent umí</h2>
+        <div class="grid">
+          <div class="card"><h3>Pracuje s vašimi nástroji</h3><p>Čte a připravuje e-maily, spravuje kalendáře a pracuje s dokumenty přes připojení, která si zvolíte.</p></div>
+          <div class="card"><h3>Pamatuje si souvislosti</h3><p>Paměť má jen vaše instance. Každou vzpomínku vidíte i s jejím zdrojem a můžete ji opravit nebo smazat.</p></div>
+          <div class="card"><h3>Plní úkoly za vás</h3><p>Převezme opakovanou práci i úkoly o více krocích a ozve se, až jsou hotové.</p></div>
+          <div class="card"><h3>Než jedná, zeptá se</h3><p>Odeslání e-mailu nebo změna v kalendáři čeká na vaše schválení v telefonu, pokud nenastavíte trvalé schválení.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="why">
+      <div class="wrap">
+        <h2>Soukromí od základu</h2>
+        <div class="grid">
+          <div class="card"><h3>Vlastní server a klíč</h3><p>Každá firma má vyhrazený virtuální stroj s vlastním diskem a šifrovacím klíčem. Žádná instance není sdílená.</p></div>
+          <div class="card"><h3>Hostováno v EU</h3><p>Instance i jejich zálohy běží v regionu AWS Frankfurt a provozuje je česká firma EaseIT Labs.</p></div>
+          <div class="card"><h3>AI modely podle vás</h3><p>Používáte poskytovatele modelů, které si zvolíte, na vlastních účtech. Váš obsah nepoužíváme k trénování modelů.</p></div>
+          <div class="card"><h3>Připraveno na GDPR</h3><p>Smlouva o zpracování osobních údajů a podklady pro DPIA jsou součástí služby. Přístup našich zaměstnanců je přiznaný a každá relace se zaznamenává.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="demo">
+      <div class="wrap">
+        <h2>Jak funguje demo zdarma</h2>
+        <ol class="steps">
+          <li>Požádejte o demo. Napište nám o svém týmu a s čím má asistent pomáhat.</li>
+          <li>Pro vaši firmu připravíme vyhrazenou instanci. Váš tým ji 30 dní používá zdarma.</li>
+          <li>Pokud budete pokračovat, cenu a podmínky stanoví objednávka; jinak se instance smaže.</li>
+        </ol>
+        <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap">
+        <h2>Časté otázky</h2>
+        <dl class="faq">
+          <dt class="faq-q">Pro koho je Vornik Cloud?</dt><dd class="faq-a">Pro podnikatele, od živnostníků po firmy, kteří chtějí AI asistenta pracujícího s jejich vlastní poštou, kalendáři a dokumenty a data mít v EU. Služba není určena spotřebitelům.</dd>
+          <dt class="faq-q">Kde jsou naše data uložena?</dt><dd class="faq-a">Na vlastním virtuálním stroji a disku vaší instance v regionu AWS Frankfurt, šifrovaná klíčem, který patří jen vaší instanci. Zálohy zůstávají ve stejném regionu.</dd>
+          <dt class="faq-q">Jaké AI modely asistent používá?</dt><dd class="faq-a">Poskytovatele modelů, které nastavíte, na vašich vlastních účtech a za jejich podmínek. O tom, kam vaše dotazy putují, rozhodujete vy.</dd>
+          <dt class="faq-q">Splňuje GDPR?</dt><dd class="faq-a">EaseIT Labs zpracovává vaše data jako váš zpracovatel na základě smlouvy o zpracování osobních údajů, s podklady pro DPIA a zveřejněným seznamem dalších zpracovatelů.</dd>
+          <dt class="faq-q">Vidí zaměstnanci EaseIT náš obsah?</dt><dd class="faq-a">Jmenovití zaměstnanci EaseIT mohou vaši instanci spravovat, aby ji provozovali a opravovali. Váš obsah nečtou, kromě řešení problému, který nahlásíte, nebo incidentu, a každá relace se zaznamenává.</dd>
+          <dt class="faq-q">Kolik stojí demo?</dt><dd class="faq-a">Nic. Demo běží 30 dní. Pokud budete pokračovat, cenu a podmínky stanoví objednávka pro vaši firmu.</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap">
+        <h2>Vyzkoušejte ho s vlastními nástroji</h2>
+        <p class="lead">Požádejte o demo zdarma na 30 dní. Pro vaši firmu připravíme vyhrazenou instanci.</p>
+        <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>Vornik Cloud je služba společnosti EaseIT Labs s.r.o., Sudoměřská 1550/6, 130 00 Praha 3, IČO 29865751.</div>
+      <ul aria-label="Právní informace">
+        <li><a href="https://app.vornik.cloud/terms">Obchodní podmínky (EN)</a></li>
+        <li><a href="https://app.vornik.cloud/privacy">Zásady ochrany osobních údajů (EN)</a></li>
+        <li><a href="https://app.vornik.cloud/legal/dpa">Smlouva o zpracování osobních údajů (EN)</a></li>
+        <li><a href="https://app.vornik.cloud/legal/sub-processors">Další zpracovatelé (EN)</a></li>
+        <li><a href="https://app.vornik.cloud/legal/dpia">Podklady pro DPIA (EN)</a></li>
+        <li><a href="https://app.vornik.cloud/legal/ai-transparency">Transparentnost AI (EN)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
