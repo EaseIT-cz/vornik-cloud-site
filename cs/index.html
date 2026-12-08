@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU</title>
-  <meta name="description" content="Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.">
+  <title>Vornik Cloud: soukromý AI asistent pro vaši firmu</title>
+  <meta name="description" content="Požádejte o demo Vorniku na míru, soukromého AI asistenta pro váš tým. 30denní pilot zdarma na vyhrazeném serveru v EU, pak na vašich serverech.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU">
-  <meta property="og:description" content="Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.">
+  <meta property="og:title" content="Vornik Cloud: soukromý AI asistent pro vaši firmu">
+  <meta property="og:description" content="Požádejte o demo Vorniku na míru, soukromého AI asistenta pro váš tým. 30denní pilot zdarma na vyhrazeném serveru v EU, pak na vašich serverech.">
   <meta property="og:url" content="https://vornik.cloud/cs/">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:image" content="https://vornik.cloud/og-image.png">
@@ -24,63 +24,67 @@
   <meta name="color-scheme" content="dark light">
   <link rel="stylesheet" href="/brand-tokens.css">
   <style>
-    /* EaseIT Labs Brand Manual v1.2 palette, as vornik.io. Dark by default;
-       an OS light preference overrides it. No JavaScript needed. */
+    /* One job: request a custom demo. vornik.io's palette and type (Brand
+       Manual v1.2); the brand's bracket mark, large and faint, is the one
+       ornament. Dark by default; an OS light preference overrides it. */
     :root {
       color-scheme: dark;
-      --bg: #10141A; --panel: #171C23; --line: #262C35;
-      --ink: #ECE9E1; --muted: #9AA2AC;
+      --bg: #10141A; --ink: #ECE9E1; --muted: #9AA2AC; --line: #262C35;
       --accent: #4FA3E6; --accent-strong: #6FB4EE; --on-accent: #0B0E13;
-      --ok: #8FCB5B;
+      --ok: #8FCB5B; --mark: #262C35; --mark-agent: #2E6E9E; --mark-outcome: #4F7A33;
     }
     @media (prefers-color-scheme: light) {
       :root {
         color-scheme: light;
-        --bg: #F6F4EF; --panel: #FFFFFF; --line: #E6E1D6;
-        --ink: #101826; --muted: #5E6672;
+        --bg: #F6F4EF; --ink: #101826; --muted: #5E6672; --line: #E6E1D6;
         --accent: #1665AD; --accent-strong: #11528D; --on-accent: #FFFFFF;
-        --ok: #467A20;
+        --ok: #467A20; --mark: #E3DED2; --mark-agent: #B9D3EC; --mark-outcome: #CFE2BE;
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { margin: 0; background: var(--bg); color: var(--ink);
-      font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+      display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh;
+      overflow-x: clip; position: relative;
+    }
     a { color: var(--accent); }
-    a:hover { color: var(--accent-strong); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink);
-      text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 19px; }
-    .brand img { width: 28px; height: 28px; }
-    nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-    nav a:hover, nav a[aria-current] { color: var(--ink); }
-    h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
-    h1 { font-size: clamp(34px, 5vw, 54px); margin: 0 0 18px; letter-spacing: -0.02em; }
-    h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 18px; }
-    h3 { font-size: 19px; margin: 0 0 8px; }
-    .hero { padding: 88px 0 72px; }
-    .lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 32px; }
-    .cta { display: inline-block; background: var(--accent); color: var(--on-accent);
-      padding: 14px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 max(24px, 5vw); }
+    header .shell { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
+      font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .lang { display: flex; gap: 14px; }
+    .lang a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+    .lang a:hover, .lang a[aria-current] { color: var(--ink); }
+    /* The bracket mark: brand texture in empty space, behind nothing. */
+    .mark { position: absolute; z-index: 0; pointer-events: none; color: var(--mark);
+      width: min(62vw, 760px); right: -14vw; top: 50%; transform: translateY(-46%); }
+    .mark .agent { fill: var(--mark-agent); }
+    .mark .outcome { fill: var(--mark-outcome); }
+    main { position: relative; z-index: 1; display: flex; align-items: center; }
+    .pitch { max-width: 760px; padding: 48px 0 64px; }
+    h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.04;
+      font-size: clamp(40px, 6.6vw, 84px); margin: 0 0 24px; max-width: 13ch; }
+    .lede { font-size: clamp(18px, 2vw, 22px); color: var(--muted); max-width: 30em; margin: 0 0 36px; }
+    .cta { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+      font-weight: 700; font-size: 18px; padding: 18px 32px; border-radius: 12px; }
     .cta:hover { background: var(--accent-strong); color: var(--on-accent); }
-    .note { color: var(--muted); font-size: 15px; margin-top: 14px; }
-    section { padding: 64px 0; border-top: 1px solid var(--line); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-    .card p { margin: 0; color: var(--muted); }
-    ol.steps { padding-left: 22px; }
-    ol.steps li { margin: 0 0 12px; }
-    dl.faq dt { font-family: var(--font-display); font-weight: 600; margin-top: 22px; }
-    dl.faq dd { margin: 6px 0 0; color: var(--muted); }
-    .closing { text-align: center; }
-    .closing .lead { margin-left: auto; margin-right: auto; }
-    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
-    footer ul { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .ok { color: var(--ok); }
+    .cta:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .reassure { display: flex; gap: 10px; align-items: baseline; color: var(--muted); font-size: 15px;
+      margin: 22px 0 0; max-width: 34em; }
+    .ok-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); transform: translateY(-1px); }
+    .contact { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 22px; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    footer a { color: var(--muted); }
+    @media (max-width: 640px) {
+      .mark { width: 78vw; right: -30vw; top: 92px; transform: none; }
+      .pitch { padding: 24px 0 40px; }
+      .cta { display: block; text-align: center; }
+    }
   </style>
   <script type="application/ld+json">
 [
@@ -101,8 +105,8 @@
  {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Vornik Cloud: soukromý AI asistent pro vaši firmu, hostovaný v EU",
-  "description": "Vyhrazený AI asistent pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty; než něco udělá, zeptá se. Smlouva o zpracování osobních údajů podle GDPR je součástí. Demo zdarma na 30 dní pro firmy.",
+  "name": "Vornik Cloud: soukromý AI asistent pro vaši firmu",
+  "description": "Požádejte o demo Vorniku na míru, soukromého AI asistenta pro váš tým. 30denní pilot zdarma na vyhrazeném serveru v EU, pak na vašich serverech.",
   "provider": {
    "@type": "Organization",
    "name": "EaseIT Labs s.r.o."
@@ -112,143 +116,34 @@
    "@type": "BusinessAudience"
   },
   "url": "https://vornik.cloud/cs/"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "cs",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Pro koho je Vornik Cloud?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Pro podnikatele, od živnostníků po firmy, kteří chtějí AI asistenta pracujícího s jejich vlastní poštou, kalendáři a dokumenty a data mít v EU. Služba není určena spotřebitelům."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Kde jsou naše data uložena?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Na vlastním virtuálním stroji a disku vaší instance v regionu AWS Frankfurt, šifrovaná klíčem, který patří jen vaší instanci. Zálohy zůstávají ve stejném regionu."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Jaké AI modely asistent používá?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Poskytovatele modelů, které nastavíte, na vašich vlastních účtech a za jejich podmínek. O tom, kam vaše dotazy putují, rozhodujete vy."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Splňuje GDPR?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "EaseIT Labs zpracovává vaše data jako váš zpracovatel na základě smlouvy o zpracování osobních údajů, s podklady pro DPIA a zveřejněným seznamem dalších zpracovatelů."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Vidí zaměstnanci EaseIT náš obsah?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Jmenovití zaměstnanci EaseIT mohou vaši instanci spravovat, aby ji provozovali a opravovali. Váš obsah nečtou, kromě řešení problému, který nahlásíte, nebo incidentu, a každá relace se zaznamenává."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Kolik stojí demo?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Nic. Demo běží 30 dní. Pokud budete pokračovat, cenu a podmínky stanoví objednávka pro vaši firmu."
-    }
-   }
-  ]
  }
 ]
   </script>
 </head>
 <body>
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M42 24H26V96H42M78 24H94V96H78" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle class="agent" cx="47" cy="45" r="10"/><circle class="agent" cx="73" cy="45" r="10"/><circle class="outcome" cx="60" cy="75" r="11"/></svg>
   <header>
-    <div class="wrap">
+    <div class="shell">
       <a class="brand" href="/cs/"><img src="/icon.svg" alt="" width="28" height="28"> Vornik Cloud</a>
-      <nav aria-label="Sekce">
-        <a href="#what">Co umí</a>
-        <a href="#why">Soukromí</a>
-        <a href="#demo">Demo</a>
-        <a href="#faq">Otázky</a>
-        <a href="https://app.vornik.cloud/">Přihlásit se</a>
+      <nav class="lang" aria-label="Jazyk">
         <a href="/en/" hreflang="en" lang="en">EN</a>
         <a href="/cs/" hreflang="cs" lang="cs" aria-current="page">CZ</a>
       </nav>
     </div>
   </header>
   <main>
-    <div class="wrap hero">
-      <h1>Soukromý AI asistent pro vaši firmu, hostovaný v EU</h1>
-      <p class="lead">Vornik Cloud provozuje AI asistenta pro váš tým na vlastním serveru ve Frankfurtu. Pracuje s vaší poštou, kalendáři a dokumenty. Pamatuje si, na čem záleží. Než za vás něco udělá, zeptá se.</p>
-      <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
-      <p class="note">Zdarma na 30 dní, pro firmy. Nebo napište na <a href="mailto:sales@easeit.cz">sales@easeit.cz</a></p>
+    <div class="shell">
+      <div class="pitch">
+        <h1>AI asistent, který pracuje tak jako váš tým.</h1>
+        <p class="lede">Řekněte nám, co vašemu týmu bere čas. Připravíme soukromé demo přímo pro vás.</p>
+        <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud%20na%20m%C3%ADru&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vorniku%20na%20m%C3%ADru.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0ACo%20na%C5%A1emu%20t%C3%BDmu%20bere%20%C4%8Das%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo na míru</a>
+        <p class="reassure"><span class="ok-dot" aria-hidden="true"></span>30denní pilot zdarma na vyhrazeném serveru v EU, pak na vašich serverech.</p>
+        <p class="contact">Nebo napište na <a href="mailto:sales@easeit.cz">sales@easeit.cz</a></p>
+      </div>
     </div>
-    <section id="what">
-      <div class="wrap">
-        <h2>Co asistent umí</h2>
-        <div class="grid">
-          <div class="card"><h3>Pracuje s vašimi nástroji</h3><p>Čte a připravuje e-maily, spravuje kalendáře a pracuje s dokumenty přes připojení, která si zvolíte.</p></div>
-          <div class="card"><h3>Pamatuje si souvislosti</h3><p>Paměť má jen vaše instance. Každou vzpomínku vidíte i s jejím zdrojem a můžete ji opravit nebo smazat.</p></div>
-          <div class="card"><h3>Plní úkoly za vás</h3><p>Převezme opakovanou práci i úkoly o více krocích a ozve se, až jsou hotové.</p></div>
-          <div class="card"><h3>Než jedná, zeptá se</h3><p>Odeslání e-mailu nebo změna v kalendáři čeká na vaše schválení v telefonu, pokud nenastavíte trvalé schválení.</p></div>
-        </div>
-      </div>
-    </section>
-    <section id="why">
-      <div class="wrap">
-        <h2>Soukromí od základu</h2>
-        <div class="grid">
-          <div class="card"><h3>Vlastní server a klíč</h3><p>Každá firma má vyhrazený virtuální stroj s vlastním diskem a šifrovacím klíčem. Žádná instance není sdílená.</p></div>
-          <div class="card"><h3>Hostováno v EU</h3><p>Instance i jejich zálohy běží v regionu AWS Frankfurt a provozuje je česká firma EaseIT Labs.</p></div>
-          <div class="card"><h3>AI modely podle vás</h3><p>Používáte poskytovatele modelů, které si zvolíte, na vlastních účtech. Váš obsah nepoužíváme k trénování modelů.</p></div>
-          <div class="card"><h3>Připraveno na GDPR</h3><p>Smlouva o zpracování osobních údajů a podklady pro DPIA jsou součástí služby. Přístup našich zaměstnanců je přiznaný a každá relace se zaznamenává.</p></div>
-        </div>
-      </div>
-    </section>
-    <section id="demo">
-      <div class="wrap">
-        <h2>Jak funguje demo zdarma</h2>
-        <ol class="steps">
-          <li>Požádejte o demo. Napište nám o svém týmu a s čím má asistent pomáhat.</li>
-          <li>Pro vaši firmu připravíme vyhrazenou instanci. Váš tým ji 30 dní používá zdarma.</li>
-          <li>Pokud budete pokračovat, cenu a podmínky stanoví objednávka; jinak se instance smaže.</li>
-        </ol>
-        <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
-      </div>
-    </section>
-    <section id="faq">
-      <div class="wrap">
-        <h2>Časté otázky</h2>
-        <dl class="faq">
-          <dt class="faq-q">Pro koho je Vornik Cloud?</dt><dd class="faq-a">Pro podnikatele, od živnostníků po firmy, kteří chtějí AI asistenta pracujícího s jejich vlastní poštou, kalendáři a dokumenty a data mít v EU. Služba není určena spotřebitelům.</dd>
-          <dt class="faq-q">Kde jsou naše data uložena?</dt><dd class="faq-a">Na vlastním virtuálním stroji a disku vaší instance v regionu AWS Frankfurt, šifrovaná klíčem, který patří jen vaší instanci. Zálohy zůstávají ve stejném regionu.</dd>
-          <dt class="faq-q">Jaké AI modely asistent používá?</dt><dd class="faq-a">Poskytovatele modelů, které nastavíte, na vašich vlastních účtech a za jejich podmínek. O tom, kam vaše dotazy putují, rozhodujete vy.</dd>
-          <dt class="faq-q">Splňuje GDPR?</dt><dd class="faq-a">EaseIT Labs zpracovává vaše data jako váš zpracovatel na základě smlouvy o zpracování osobních údajů, s podklady pro DPIA a zveřejněným seznamem dalších zpracovatelů.</dd>
-          <dt class="faq-q">Vidí zaměstnanci EaseIT náš obsah?</dt><dd class="faq-a">Jmenovití zaměstnanci EaseIT mohou vaši instanci spravovat, aby ji provozovali a opravovali. Váš obsah nečtou, kromě řešení problému, který nahlásíte, nebo incidentu, a každá relace se zaznamenává.</dd>
-          <dt class="faq-q">Kolik stojí demo?</dt><dd class="faq-a">Nic. Demo běží 30 dní. Pokud budete pokračovat, cenu a podmínky stanoví objednávka pro vaši firmu.</dd>
-        </dl>
-      </div>
-    </section>
-    <section class="closing">
-      <div class="wrap">
-        <h2>Vyzkoušejte ho s vlastními nástroji</h2>
-        <p class="lead">Požádejte o demo zdarma na 30 dní. Pro vaši firmu připravíme vyhrazenou instanci.</p>
-        <a class="cta" href="mailto:sales@easeit.cz?subject=%C5%BD%C3%A1dost%20o%20demo%20Vornik%20Cloud&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1me%20z%C3%A1jem%20o%20demo%20Vornik%20Cloud%20zdarma%20na%2030%20dn%C3%AD.%0A%0AFirma%3A%0AJm%C3%A9no%3A%0AVelikost%20t%C3%BDmu%3A%0AS%20%C4%8D%C3%ADm%20m%C3%A1%20asistent%20pom%C3%A1hat%3A%0A%0AD%C4%9Bkujeme.">Požádat o demo zdarma</a>
-      </div>
-    </section>
   </main>
   <footer>
-    <div class="wrap">
+    <div class="shell">
       <div>Vornik Cloud je služba společnosti EaseIT Labs s.r.o., Sudoměřská 1550/6, 130 00 Praha 3, IČO 29865751.</div>
       <ul aria-label="Právní informace">
         <li><a href="https://app.vornik.cloud/terms">Obchodní podmínky (EN)</a></li>
