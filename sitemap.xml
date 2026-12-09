@@ -12,4 +12,14 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://vornik.cloud/cs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vornik.cloud/"/>
   </url>
+  <url>
+    <loc>https://vornik.cloud/en/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vornik.cloud/en/demo/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vornik.cloud/cs/demo/"/>
+  </url>
+  <url>
+    <loc>https://vornik.cloud/cs/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vornik.cloud/en/demo/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://vornik.cloud/cs/demo/"/>
+  </url>
 </urlset>
