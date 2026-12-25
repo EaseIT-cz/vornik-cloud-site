@@ -99,6 +99,33 @@
     .form-error { color: var(--ink); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 0 0 20px; }
     .fallback { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
     @media (max-width: 640px) { .demo-form button { justify-self: stretch; } }
+    [hidden] { display: none !important; } /* the layout rules above would show it */
+    #closed { margin-bottom: 16px; }
+    #ask-phone { margin-top: 28px; }
+    /* The phone-first form and the thank-you page's fields (control-plane §17.13). */
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 40px 72px; align-items: center; padding: 40px 0 56px; }
+    .two h1 { font-size: clamp(36px, 5vw, 60px); max-width: none; line-height: 1.06; }
+    .two .lede { margin: 0; }
+    .panel { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+    .panel h2 { font: 600 22px/1.3 var(--font-display); margin: 0 0 16px; }
+    .panel .demo-form { margin: 0; }
+    .panel .demo-form input { font-size: 17px; min-height: 52px; border-color: var(--muted); }
+    .panel button:disabled { opacity: .5; cursor: not-allowed; }
+    .panel .cta { width: 100%; text-align: center; }
+    .note { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
+    .or { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 15px; margin: 20px 0 12px; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .providers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .providers button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: var(--ink); border: 1px solid var(--muted); border-radius: 10px; cursor: pointer; font: 600 14px var(--font-body); }
+    .providers button:hover:enabled { border-color: var(--ink); }
+    .providers button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .providers + .note { margin-top: 12px; text-align: center; font-size: 14px; }
+    @media (max-width: 860px) {
+      .two { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 0 40px; align-items: start; }
+      .panel { padding: 20px; }
+      .providers button { flex-direction: column; gap: 4px; min-height: 64px; }
+    }
   </style>
   <script src="/demo.js" defer></script>
 </head>
@@ -117,10 +144,13 @@
     <div class="shell">
       <div class="form-page">
         <h1>Request a custom demo</h1>
-        <p class="lede">Tell us a little about your team. We&#x27;ll reply to set up a private demo around what you need.</p>
-        <p class="form-error" id="form-error" role="alert" hidden data-invalid="Please check the fields: company, name and a work email are required, within their lengths." data-limited="We have had many requests from your network in the last hour. Please try again later, or write to us." data-failed="Something went wrong on our side and your request was not saved. Please try again, or write to us." data-general="Your request was not sent. Please try again, or write to us."></p>
-        <form class="demo-form" action="https://app.vornik.cloud/api/leads" method="post">
+        <p class="lede">Vornik is a private AI assistant for your team, on a dedicated server in the EU. Leave us your contact. We&#x27;ll reply to set up a private demo around what you need.</p>
+        <p class="form-error" id="form-error" role="alert" hidden data-invalid="Please check the fields: each one not marked optional is required, and the email must be a full address." data-limited="We have had many requests from your network in the last hour. Please try again later, or write to us." data-failed="Something went wrong on our side and your request was not saved. Please try again, or write to us." data-general="Your request was not sent. Please try again, or write to us."></p>
+        <form class="demo-form" action="https://app.vornik.cloud/api/leads" method="post" data-tagged="">
           <input type="hidden" name="lang" value="en">
+          <input type="hidden" name="form" value="a">
+          <input type="hidden" name="split" value="">
+          <input type="hidden" name="campaign" value="">
           <label>Company <input type="text" name="company" maxlength="100" required autocomplete="organization"></label>
           <label>Your name <input type="text" name="name" maxlength="200" required autocomplete="name"></label>
           <label>Work email <input type="email" name="email" maxlength="200" required autocomplete="email"></label>

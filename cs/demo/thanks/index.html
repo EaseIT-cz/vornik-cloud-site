@@ -100,7 +100,35 @@
     .form-error { color: var(--ink); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 0 0 20px; }
     .fallback { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
     @media (max-width: 640px) { .demo-form button { justify-self: stretch; } }
+    [hidden] { display: none !important; } /* the layout rules above would show it */
+    #closed { margin-bottom: 16px; }
+    #ask-phone { margin-top: 28px; }
+    /* The phone-first form and the thank-you page's fields (control-plane §17.13). */
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 40px 72px; align-items: center; padding: 40px 0 56px; }
+    .two h1 { font-size: clamp(36px, 5vw, 60px); max-width: none; line-height: 1.06; }
+    .two .lede { margin: 0; }
+    .panel { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+    .panel h2 { font: 600 22px/1.3 var(--font-display); margin: 0 0 16px; }
+    .panel .demo-form { margin: 0; }
+    .panel .demo-form input { font-size: 17px; min-height: 52px; border-color: var(--muted); }
+    .panel button:disabled { opacity: .5; cursor: not-allowed; }
+    .panel .cta { width: 100%; text-align: center; }
+    .note { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0; }
+    .or { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 15px; margin: 20px 0 12px; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .providers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .providers button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: var(--ink); border: 1px solid var(--muted); border-radius: 10px; cursor: pointer; font: 600 14px var(--font-body); }
+    .providers button:hover:enabled { border-color: var(--ink); }
+    .providers button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .providers + .note { margin-top: 12px; text-align: center; font-size: 14px; }
+    @media (max-width: 860px) {
+      .two { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 0 40px; align-items: start; }
+      .panel { padding: 20px; }
+      .providers button { flex-direction: column; gap: 4px; min-height: 64px; }
+    }
   </style>
+  <script src="/thanks.js" defer></script>
 </head>
 <body>
   <svg class="mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M42 24H26V96H42M78 24H94V96H78" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle class="agent" cx="47" cy="45" r="10"/><circle class="agent" cx="73" cy="45" r="10"/><circle class="outcome" cx="60" cy="75" r="11"/></svg>
@@ -115,10 +143,37 @@
   </header>
   <main>
     <div class="shell">
-      <div class="form-page">
-        <h1>Děkujeme.</h1>
-        <p class="lede">Vaši žádost máme. Někdo z našeho týmu se vám ozve a domluví ukázku.</p>
-        <p class="fallback"><a href="/cs/">Zpět na vornik.cloud</a></p>
+      <div class="two" id="thanks">
+        <div>
+          <h1 id="thanks-title" data-call="Děkujeme, zavoláme vám">Děkujeme.</h1>
+          <p class="lede">Vaši žádost máme. Někdo z našeho týmu se vám ozve a domluví ukázku.</p>
+          <p class="fallback"><a href="/cs/">Zpět na vornik.cloud</a></p>
+        </div>
+        <div class="panel" id="more" hidden>
+          <p class="form-error" id="form-error" role="alert" hidden data-invalid="Zkontrolujte prosím, co jste napsali: e-mail musí být celá adresa a telefonní číslo mít alespoň 6 číslic." data-failed="Tohle se nepřidalo. Samotnou žádost máme a ozveme se vám." data-general="Tohle se nepřidalo. Samotnou žádost máme a ozveme se vám."></p>
+          <div id="received" hidden>
+            <h2>Co jsme dostali</h2>
+            <p id="received-name"></p>
+            <p id="received-email"></p>
+            <p id="received-phone" hidden>Zavoláme vám na <strong></strong></p>
+            <p class="note">Chcete-li údaje opravit nebo smazat, napište na <a href="mailto:sales@easeit.cz">sales@easeit.cz</a></p>
+          </div>
+          <form class="demo-form" id="ask-details" action="https://app.vornik.cloud/demo/more" method="post" hidden>
+            <h2>Pomozte nám s přípravou (nepovinné)</h2>
+            <input type="hidden" name="lang" value="cs">
+            <input type="hidden" name="ask" value="details">
+            <label>Na koho se máme ptát? <input type="text" name="name" maxlength="200" autocomplete="name"></label>
+            <label>Váš pracovní e-mail <input type="email" name="email" maxlength="200" autocomplete="email"></label>
+            <button class="cta" type="submit">Přidat k žádosti</button>
+          </form>
+          <form class="demo-form" id="ask-phone" action="https://app.vornik.cloud/demo/more" method="post" hidden>
+            <h2>Máme raději zavolat?</h2>
+            <input type="hidden" name="lang" value="cs">
+            <input type="hidden" name="ask" value="phone">
+            <label>Na jaké číslo máme zavolat? <input type="tel" name="phone" maxlength="40" required autocomplete="tel"></label>
+            <button class="cta" type="submit">Zavolejte mi</button>
+          </form>
+        </div>
       </div>
     </div>
   </main>
