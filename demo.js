@@ -13,18 +13,28 @@
   });
 
   // The number typed so far waits in this tab while the visitor is at the
-  // provider: thanks.js sends it, or it comes back into its field here.
+  // provider: thanks.js sends it, or it comes back into its field here. So
+  // does the press itself: a provider that stops somebody on its own page
+  // never sends them back, and they come back alone (#817).
   var phone = document.querySelector('input[name=phone]');
   function kept(use) { // private browsing may refuse the storage
     try { return use(sessionStorage); } catch (e) { return null; }
   }
   if (phone) {
-    var saved = kept(function (s) { return JSON.parse(s.getItem('demo-phone')); });
-    kept(function (s) { s.removeItem('demo-phone'); });
-    if (saved && Date.now() - saved.at < 600000 && !phone.value) phone.value = saved.phone;
+    window.addEventListener('pageshow', function () { // on every load, and back from the page cache
+      var saved = kept(function (s) { return JSON.parse(s.getItem('demo-phone')); });
+      var pressed = kept(function (s) { return s.getItem('demo-pressed'); });
+      kept(function (s) { s.removeItem('demo-phone'); s.removeItem('demo-pressed'); });
+      if (saved && Date.now() - saved.at < 600000 && !phone.value) phone.value = saved.phone;
+      if (pressed !== '1' || query.get('error') !== null) return;
+      say('provider');
+      phone.focus();
+    });
+    phone.form.addEventListener('submit', function () { kept(function (s) { s.removeItem('demo-pressed'); }); });
     document.querySelectorAll('form.provider').forEach(function (form) {
       form.addEventListener('submit', function () {
         var typed = phone.value.trim();
+        kept(function (s) { s.setItem('demo-pressed', '1'); });
         if (typed) kept(function (s) { s.setItem('demo-phone', JSON.stringify({ phone: typed, at: Date.now() })); });
       });
     });
@@ -52,12 +62,13 @@
   // The server's code is looked up in this page's own messages and shown as
   // text; an unknown one shows the general message.
   var codes = ['invalid', 'limited', 'failed', 'cancelled', 'no_email', 'provider'];
-  var code = query.get('error');
-  if (code === null) return;
-  var box = document.getElementById('form-error');
-  if (!box) return;
-  var text = codes.indexOf(code) !== -1 && box.dataset[code] || box.dataset.general;
-  if (!text) return; // a missing message shows nothing, never "undefined"
-  box.textContent = text;
-  box.hidden = false;
+  function say(code) {
+    var box = document.getElementById('form-error');
+    if (!box) return;
+    var text = codes.indexOf(code) !== -1 && box.dataset[code] || box.dataset.general;
+    if (!text) return; // a missing message shows nothing, never "undefined"
+    box.textContent = text;
+    box.hidden = false;
+  }
+  if (query.get('error') !== null) say(query.get('error'));
 })();

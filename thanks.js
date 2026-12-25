@@ -6,6 +6,7 @@
   'use strict';
   var query = new URLSearchParams(location.search);
   var ask = query.get('ask');
+  try { sessionStorage.removeItem('demo-pressed'); } catch (e) { /* private browsing */ }
   if (ask !== 'details' && ask !== 'phone') return;
   var el = function (id) { return document.getElementById(id); };
   var form = el('ask-' + ask);
